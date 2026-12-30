@@ -1,18 +1,18 @@
-import { supabase } from '@/lib/supabase'
-import { Button } from '@/components/ui/button'
-import { shoesData } from '@/data/shoes-data'
-import About from '@/pages/About'
-import Location from '@/pages/About/Location'
-import Member from '@/pages/About/Member'
-import Detail from '@/pages/Detail'
-import Home from '@/pages/Home'
-import NotFound from '@/pages/NotFound'
-import type { Shoe } from '@/types/shoes'
-import { useState, useEffect } from 'react'
-import { Route, Routes, useNavigate } from 'react-router-dom'
+import { supabase } from "@/lib/supabase"
+import { Button } from "@/components/ui/button"
+import { shoesData } from "@/data/shoes-data"
+import About from "@/pages/About"
+import Location from "@/pages/About/Location"
+import Member from "@/pages/About/Member"
+import Detail from "@/pages/Detail"
+import Home from "@/pages/Home"
+import NotFound from "@/pages/NotFound"
+import type { Shoe } from "@/types/shoes"
+import { useState, useEffect } from "react"
+import { Route, Routes, useNavigate } from "react-router-dom"
 import axios from 'axios'
-import useUserStore from '@/store/useUserStore'
-import Cart from '@/pages/Cart'
+import useUserStore from "@/store/useUserStore"
+import Cart from "@/pages/Cart"
 
 const urls = [
   'https://zzzmini.github.io/js/react_data_01.json',
@@ -20,7 +20,7 @@ const urls = [
 ]
 
 function App() {
-  // useEffect는 훅 : 컴포넌트가 실행될 때 자동으로 불리워지는
+  // useEffect는 훅 : 컴포넌트가 실행될 때 자동으로 불리워지는 
   // useEffect(() => {
   //   console.log("1. 매 랜더링 마다 실행")
   // })
@@ -45,11 +45,9 @@ function App() {
       setUser(data.session?.user ?? null)
     })
 
-    const { data: listener } = supabase.auth.onAuthStateChange(
-      (_event, session) => {
-        setUser(session?.user ?? null)
-      },
-    )
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null)
+    })
 
     return () => listener.subscription.unsubscribe()
   }, [setUser])
@@ -62,6 +60,7 @@ function App() {
     await supabase.auth.signOut()
     navigate('/')
   }
+
 
   // 신발 정보를 저장할 스테이트
   const [products, setProducts] = useState<Shoe[]>(shoesData)
@@ -96,28 +95,12 @@ function App() {
       <header className="sticky top-0 z-10 flex items-center gap-4 bg-black px-6 py-3 text-white">
         <span className="text-lg font-bold">Sneakers Shop</span>
         <nav className="flex gap-1">
-          <Button
-            variant="ghost"
-            onClick={() => {
-              navigate('/')
-            }}
-          >
-            Home
-          </Button>
+          <Button variant="ghost" onClick={() => { navigate('/') }}>Home</Button>
           {/* <Button variant="ghost" onClick={() => { navigate('/detail') }}>Detail</Button> */}
           {user && (
-            <Button variant="ghost" onClick={() => navigate('/cart')}>
-              Cart
-            </Button>
+            <Button variant="ghost" onClick={() => navigate('/cart')}>Cart</Button>
           )}
-          <Button
-            variant="ghost"
-            onClick={() => {
-              navigate('/about')
-            }}
-          >
-            About
-          </Button>
+          <Button variant="ghost" onClick={() => { navigate('/about') }}>About</Button>
         </nav>
         <div className="ml-auto flex items-center gap-2 text-sm">
           {user ? (
@@ -142,15 +125,13 @@ function App() {
       {/* 상단 메뉴 - 끝 */}
       {/* 라우터 달기 - 스프링의 컨트롤러 달기 */}
       <Routes>
-        <Route
-          path="/"
-          element={
-            <Home loadMore={loadMore} loading={loading} products={products} />
-          }
-        />
+        <Route path="/" element={<Home
+          loadMore={loadMore}
+          loading={loading}
+          products={products} />} />
         <Route path="/details/:id" element={<Detail products={products} />} />
         <Route path="/cart" element={<Cart />} />
-        <Route path="/about" element={<About />}>
+        <Route path="/about" element={<About />} >
           <Route path="member" element={<Member />} />
           <Route path="location" element={<Location />} />
         </Route>
